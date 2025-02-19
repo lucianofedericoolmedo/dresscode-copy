@@ -1,0 +1,5 @@
+# This file is used to define a set of default reviewers.
+/compose/ @jciskey
+/docs/
+/work_platform/ @tomiambro @jciskey @lucianofedericoolmedo
+/config/ @tomiambro @jciskey @lucianofedericoolmedo

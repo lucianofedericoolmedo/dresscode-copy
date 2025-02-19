@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/src/assets/fonts/IBMPlexSans.ttf") format("woff2");
+}
+
+@theme {
+    --font-sans: "IBM Plex Sans";
+}
+
+@theme {
+    --color-neutral-10: #131417;
+    --color-neutral-20: #1E2024;
+    --color-neutral-30: #202226;
+    --color-neutral-40: #25272B;
+    --color-neutral-50: #292B30;
+    --color-neutral-60: #2D2F35;
+    --color-neutral-70: #32343B;
+    --color-neutral-80: #35373D;
+    --color-neutral-90: #3B3E45;
+    --color-neutral-100: #4A4D57;
+    --color-neutral-110: #B0B2B8;
+    --color-neutral-120: #FAFBFF;
+    --color-sentiment-destructive: #F87171;
+    --color-sentiment-warning: #FACC15;
+    --color-sentiment-success: #4ADE80;
+    --color-sentiment-information: #029CEB;
+    --color-brand-green: #69F5AB;
+    --color-brand-purple: #8293FF;
+}

@@ -1,0 +1,45 @@
+import logging
+
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.core.files.images import get_image_dimensions
+from django.db import models, transaction
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from django_extensions.db.models import TimeStampedModel
+
+from backend.core.tasks import get_image_description
+
+User = get_user_model()
+
+
+def validate_image(image):
+    try:
+        width, height = get_image_dimensions(image)
+        if width is None or height is None:
+            raise ValidationError("Invalid image file.")
+    except Exception:
+        raise ValidationError("Invalid image file.")
+
+
+class Item(TimeStampedModel):
+    image = models.ImageField(upload_to="images/", validators=[validate_image])
+    description = models.TextField()
+    user = models.ForeignKey(User, on_delete=models.CASCADE, blank=False, null=False)
+    result = models.JSONField(
+        null=True,
+        verbose_name=("Result Data"),
+        help_text=(
+            "The data returned by the task.  "
+            "Use content_encoding and content_type fields to read."
+        ),
+        editable=False,
+    )
+    celery_task_uuid = models.UUIDField(null=True, editable=False)
+
+
+@receiver(post_save, sender=Item, dispatch_uid="get_image_description")
+def get_image_description_on_save(instance=None, created=None, **kwargs):
+    if created:
+        logging.info(f"New Item added to a closet. Dispatching {instance.id}.")
+        transaction.on_commit(lambda: get_image_description.delay(instance.id))
