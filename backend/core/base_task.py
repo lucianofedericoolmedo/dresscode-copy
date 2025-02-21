@@ -1,4 +1,5 @@
 from celery import Task
+
 # from celery import current_app as app
 # from django.db import IntegrityError
 

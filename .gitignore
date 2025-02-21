@@ -279,3 +279,5 @@ work_platform/media/
 .ipython/
 .env
 .envs/.production/
+
+media/
