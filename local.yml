@@ -3,6 +3,7 @@ version: '3'
 volumes:
   dresscode_local_postgres_data: {}
   dresscode_local_postgres_data_backups: {}
+  ollama_data:
 
 services:
   django: &django
@@ -100,3 +101,17 @@ services:
       - "18090:8089"
     volumes:
       - ./locust:/mnt/locust
+
+  ollama:
+    build:
+      context: .
+      dockerfile: ./compose/local/ollama/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./ollama-entrypoint.sh:/ollama-entrypoint.sh
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    entrypoint: ["/bin/sh", "/ollama-entrypoint.sh"]

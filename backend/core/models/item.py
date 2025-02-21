@@ -9,7 +9,8 @@ from django.dispatch import receiver
 from django_extensions.db.models import TimeStampedModel
 
 from backend.core.tasks import get_image_description
-from backend.utils.images import image_validations
+
+# from backend.utils.images import image_validations
 
 User = get_user_model()
 
@@ -41,7 +42,7 @@ class Item(TimeStampedModel):
 
 @receiver(post_save, sender=Item, dispatch_uid="get_image_description")
 def get_image_description_on_save(instance: Item = None, created=None, **kwargs):
-    image_validations(instance.image)
-    logging.info(f"Dispatching {instance.id}.")
-    # Send only image to celery
-    transaction.on_commit(lambda: get_image_description.delay(instance.id))
+    if created:
+        logging.info(f"Dispatching {instance.id}.")
+        # Send only image to celery
+        transaction.on_commit(lambda: get_image_description.delay(instance.id))
