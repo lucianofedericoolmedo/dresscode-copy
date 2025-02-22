@@ -16,6 +16,7 @@ services:
       - postgres
       - redis
       - mailhog
+      - ollama
     volumes:
       - .:/app:z
     env_file:
@@ -72,6 +73,7 @@ services:
       - redis
       - postgres
       - mailhog
+      - ollama
     ports: []
     command: /start-celeryworker
 
@@ -83,6 +85,7 @@ services:
       - redis
       - postgres
       - mailhog
+      - ollama
     ports: []
     command: /start-celerybeat
 

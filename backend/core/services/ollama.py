@@ -1,12 +1,17 @@
-import requests
+from ollama import ChatResponse, Client
+
 
 class OllamaApi:
-    url = "http://ollama:11434/api/"
+    host = "http://ollama:11434/"
     model = "gemma2:2b"
-    stream = False
 
-    def plain_request(self, action: str, prompt: str) -> requests.Response:
-        url = f"{self.url}{action}"
-        response = requests.post(url, json={"model": self.model, "prompt": prompt, "stream": self.stream})
+    def __init__(self):
+        self.client = Client(host=self.host)
 
+    def chat(self, message, stream=False) -> ChatResponse:
+        response: ChatResponse = self.client.chat(
+            model=self.model,
+            messages=[{"role": "user", "content": message}],
+            stream=stream,
+        )
         return response
