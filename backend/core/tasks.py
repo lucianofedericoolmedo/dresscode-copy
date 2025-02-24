@@ -1,5 +1,7 @@
 import logging
 
+# from backend.core.services.ollama import OllamaApi
+from backend.utils.images import image_validations
 from config import celery_app
 
 from .base_task import BaseItemTask
@@ -7,6 +9,14 @@ from .base_task import BaseItemTask
 
 @celery_app.task(base=BaseItemTask)
 def get_image_description(instance_id):
-    # Send image to AI model (your implementation here)
-    # response = send_to_ai_model(item.image.url)
+    from backend.core.models import Item
+
+    item = Item.objects.get(id=instance_id)
+    image_validations(item.image)
+
+    # ollama_vision = OllamaApi(model="moondream")
+    # prompt = "Please give me a detail description of the item in this image"
+    # response = ollama_vision.generate(prompt, image=item.image.read())
+
     logging.info(f"Successfully processed image for item {instance_id}")
+    # return response

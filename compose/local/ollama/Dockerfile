@@ -11,4 +11,8 @@ RUN ollama serve & \
     done; \
     echo "Server ready. Pulling models..."; \
     ollama pull gemma2:2b; \
+    ollama pull moondream; \
     kill $server_pid
+
+# Copy the pre-pulled models to a safe location in the image
+RUN cp -R /root/.ollama /prebuilt-models

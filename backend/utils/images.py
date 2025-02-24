@@ -1,11 +1,11 @@
 from django.core.files.storage import default_storage
-from django.db.models import ImageField
+from django.db.models.fields.files import ImageFieldFile
 from PIL import Image
 
 
-def image_validations(image: ImageField):
-    if not isinstance(image, ImageField):
-        raise Exception("Image must be an instance of ImageField")
+def image_validations(image: ImageFieldFile):
+    if not isinstance(image, ImageFieldFile):
+        raise Exception("Image must be an instance of ImageFieldFile")
 
     # Ensure the image exists in storage
     if not default_storage.exists(image.name):

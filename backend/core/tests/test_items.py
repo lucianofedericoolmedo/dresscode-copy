@@ -1,15 +1,12 @@
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import transaction
 
-from backend.core.models import Item
+from backend.core.tests.factories import ItemFactory
 
 
 def test_create_item_signal(transactional_db, user):
-    image = SimpleUploadedFile("test.jpg", b"content", "image/jpeg")
-
     # Create the item in a transaction block
     with transaction.atomic():
-        item = Item.objects.create(image=image, description="Test", user=user)
+        item = ItemFactory(description="Brown shorts", user=user)
 
     # Explicitly commit the transaction to trigger `on_commit()`
     transaction.commit()
