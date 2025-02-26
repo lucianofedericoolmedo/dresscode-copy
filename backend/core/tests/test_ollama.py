@@ -22,7 +22,8 @@ def test_ollama_api():
 
 
 def test_ollama_vision_api():
-    ollama_vision = OllamaApi(model="moondream")
+    ollama_vision = OllamaApi(model="moondream-fashion")
+
     image_path = Path(__file__).parent.parent.parent.parent / "test.jpg"
 
     with open(image_path, "rb") as img:

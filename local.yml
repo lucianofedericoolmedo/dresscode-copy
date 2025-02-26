@@ -112,9 +112,7 @@ services:
     restart: unless-stopped
     volumes:
       - ollama_data:/root/.ollama
-      - ./ollama-entrypoint.sh:/ollama-entrypoint.sh
     ports:
       - "11434:11434"
     environment:
       - OLLAMA_HOST=0.0.0.0:11434
-    entrypoint: ["/bin/sh", "/ollama-entrypoint.sh"]
