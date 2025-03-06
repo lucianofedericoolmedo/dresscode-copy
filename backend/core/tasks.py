@@ -1,6 +1,8 @@
 import logging
 
-# from backend.core.services.ollama import OllamaApi
+from django.conf import settings
+
+from backend.core.services.ollama import OllamaApi
 from backend.utils.images import image_validations
 from config import celery_app
 
@@ -14,9 +16,9 @@ def get_image_description(instance_id):
     item = Item.objects.get(id=instance_id)
     image_validations(item.image)
 
-    # ollama_vision = OllamaApi(model="moondream")
-    # prompt = "Please give me a detail description of the item in this image"
-    # response = ollama_vision.generate(prompt, image=item.image.read())
+    ollama_vision = OllamaApi(model=settings.MODEL_NAME)
+    prompt = "Please give me a detail description of the item in this image"
+    response = ollama_vision.generate(prompt, image=item.image.read())
 
     logging.info(f"Successfully processed image for item {instance_id}")
-    # return response
+    return response.response

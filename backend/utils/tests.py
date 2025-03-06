@@ -10,7 +10,6 @@ from PIL import Image
 from .images import image_validations
 
 
-
 @pytest.mark.skip("Need to revisit this.")
 def test_image_validations():
     # Test invalid input (not an instance of ImageField)

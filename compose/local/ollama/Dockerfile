@@ -15,7 +15,7 @@ RUN ollama serve & \
     done; \
     echo "Server ready. Pulling models..."; \
     # ollama pull gemma2:2b; \
-    ollama create moondream-fashion -f ./moondream-modelfile
+    ollama create vision-fashion -f ./vision-modelfile
 
 # TODO: figure out if this is needed
 # Copy the pre-pulled models to a safe location in the image
