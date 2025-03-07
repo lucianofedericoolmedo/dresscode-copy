@@ -9,9 +9,8 @@ from PIL import Image
 
 from .images import image_validations
 
-pytest.mark.skip("Need to revisit this.")
 
-
+@pytest.mark.skip("Need to revisit this.")
 def test_image_validations():
     # Test invalid input (not an instance of ImageField)
     with pytest.raises(Exception, match=r"Image must be an instance of ImageFieldFile"):

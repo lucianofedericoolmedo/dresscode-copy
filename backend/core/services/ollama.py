@@ -11,12 +11,21 @@ class OllamaApi:
         self.model = model
         self.client = Client(host=self.host)
 
-    def chat(self, message, stream=False) -> ChatResponse:
+    def chat(self, message, image=None, stream=False) -> ChatResponse:
         logging.info(f"Initiating chat with {self.model}")
+        parameters = [
+            {
+                "role": "user",
+                "content": message,
+            }
+        ]
+
+        if image:
+            parameters["images"] = [image]
         start_time = time.time()
         response: ChatResponse = self.client.chat(
             model=self.model,
-            messages=[{"role": "user", "content": message}],
+            messages=parameters,
             stream=stream,
         )
         end_time = time.time()
@@ -33,7 +42,7 @@ class OllamaApi:
             stream=stream,
         )
         if image:
-            parameters["images"] = image
+            parameters["images"] = [image]
 
         start_time = time.time()
         response: GenerateResponse = self.client.generate(**parameters)

@@ -44,5 +44,5 @@ class Item(TimeStampedModel):
 def get_image_description_on_save(instance: Item = None, created=None, **kwargs):
     if created:
         logging.info(f"Dispatching {instance.id}.")
-        # Send only image to celery
+        # TODO: Send only image to celery?
         transaction.on_commit(lambda: get_image_description.delay(instance.id))

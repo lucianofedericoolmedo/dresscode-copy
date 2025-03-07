@@ -369,3 +369,5 @@ LOGIN_REDIRECT_URL = "/"  # After login, where should the user be redirected?
 
 ACCOUNT_LOGOUT_REDIRECT_URL = "/"
 SOCIALACCOUNT_QUERY_EMAIL = True
+
+MODEL_NAME = env.str("MODEL_NAME", "gemma2:2b")
